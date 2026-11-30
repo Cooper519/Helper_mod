@@ -1,0 +1,266 @@
+/*
+ * Module：插件设置、状态与对话框的样式。
+ * Flow：Obsidian 主题变量 → 实例根范围内的控件布局和配色。
+ * Invariants：所有选择器都限定在 .ielts-helper-root，不修改宿主样式。
+ */
+.ielts-helper-root {
+  --ih-blue: var(--color-blue, #3974e4);
+  --ih-soft: color-mix(in srgb, var(--ih-blue) 9%, var(--background-primary));
+  color: var(--text-normal);
+  font-family: var(--font-interface, inherit);
+}
+.ielts-helper-root.ih-settings {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding-block: 1rem 2rem;
+  container-type: inline-size;
+}
+.ielts-helper-root .ih-kicker {
+  font-size: 0.73rem;
+  font-weight: 650;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+}
+.ielts-helper-root h2 {
+  font-size: 1.8rem;
+  line-height: 1.2;
+  margin: 0.45rem 0 1.3rem;
+}
+.ielts-helper-root h3 {
+  margin: 0.45rem 0;
+  font-size: 1.1rem;
+}
+.ielts-helper-root .ih-control,
+.ielts-helper-root button,
+.ielts-helper-root .ih-link {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.ielts-helper-root .ih-control {
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 6px 0 18px;
+}
+.ielts-helper-root .ih-control h2 {
+  margin: 0 auto 0 0;
+}
+.ielts-helper-root .ih-engine {
+  padding: 4px 10px;
+  border-radius: 20px;
+  background: var(--background-secondary);
+  font-size: 12px;
+}
+.ielts-helper-root .ih-engine[data-running='true'] {
+  background: color-mix(in srgb, #22a466 12%, var(--background-primary));
+  color: var(--text-success, #27805b);
+}
+.ielts-helper-root button {
+  display: inline-flex;
+  justify-content: center;
+  min-height: 32px;
+  border-radius: 7px;
+  white-space: normal;
+  line-height: 1.35;
+}
+.ielts-helper-root button svg {
+  flex: none;
+}
+.ielts-helper-root .ih-versions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+.ielts-helper-root .ih-versions div {
+  display: grid;
+  gap: 5px;
+  padding: 10px;
+  border-radius: 7px;
+  background: var(--background-secondary);
+  overflow-wrap: anywhere;
+}
+.ielts-helper-root .ih-versions div + div {
+  background: var(--ih-soft);
+}
+.ielts-helper-root .ih-versions small {
+  color: var(--text-muted);
+  font-size: 11px;
+}
+.ielts-helper-root .ih-versions strong {
+  font-family: Consolas, var(--font-interface), sans-serif;
+}
+.ielts-helper-root .ih-component h3 {
+  margin-bottom: 10px;
+}
+.ielts-helper-root .ih-modes {
+  border: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 7px;
+  margin: 12px 0;
+}
+.ielts-helper-root .ih-modes legend {
+  color: var(--text-muted);
+  font-size: 12px;
+}
+.ielts-helper-root .ih-modes label {
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 7px;
+  padding: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+.ielts-helper-root .ih-modes label:has(:checked) {
+  background: var(--ih-soft);
+  color: var(--ih-blue);
+  border-color: var(--ih-blue);
+}
+.ielts-helper-root .ih-panel,
+.ielts-helper-root.ih-settings > details {
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 12px;
+  padding: 16px 20px;
+}
+.ielts-helper-root details .ih-link {
+  width: fit-content;
+  color: var(--ih-blue);
+}
+.ielts-helper-root button:focus-visible,
+.ielts-helper-root select:focus-visible {
+  outline: 2px solid var(--ih-blue);
+  outline-offset: 2px;
+}
+.ielts-helper-root .ih-nav {
+  display: flex;
+  gap: 0.4rem;
+  border-bottom: 1px solid var(--background-modifier-border);
+  margin-bottom: 1.25rem;
+  padding-bottom: 0.6rem;
+  flex-wrap: wrap;
+}
+.ielts-helper-root .ih-nav button {
+  color: var(--text-muted);
+  box-shadow: none;
+  border: 0;
+  background: none;
+}
+.ielts-helper-root .ih-nav button[aria-pressed='true'] {
+  background: var(--ih-soft);
+  color: var(--ih-blue);
+  font-weight: 650;
+}
+.ielts-helper-root .ih-panel {
+  margin: 0.8rem 0 1.2rem;
+}
+.ielts-helper-root .ih-muted {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  line-height: 1.5;
+  margin: 0.4rem 0 1rem;
+}
+.ielts-helper-root .ih-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.7rem;
+  margin: 1.4rem 0;
+}
+.ielts-helper-root .ih-component {
+  min-width: 0;
+  gap: 6px;
+  display: flex;
+  flex-direction: column;
+  padding: 1rem;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 0.65rem;
+  background: var(--background-primary);
+}
+.ielts-helper-root .ih-field {
+  display: grid;
+  gap: 0.3rem;
+  margin: 0.75rem 0;
+  font-size: 0.9rem;
+}
+.ielts-helper-root .ih-field input,
+.ielts-helper-root .ih-field select,
+.ielts-helper-root textarea {
+  width: 100%;
+  max-width: 36rem;
+  min-width: 0;
+}
+.ielts-helper-root .ih-toggle {
+  display: flex;
+  gap: 0.4rem;
+  align-items: center;
+  margin: 0.75rem 0;
+  font-size: 0.9rem;
+}
+.ielts-helper-root .ih-actions {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+  margin: 0.7rem 0;
+}
+.ielts-helper-root .ih-component .ih-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: auto;
+  padding-top: 0.35rem;
+}
+.ielts-helper-root button.ih-primary {
+  background: var(--ih-blue);
+  color: #fff;
+}
+.ielts-helper-root button:disabled {
+  opacity: 0.55;
+}
+.ielts-helper-root details {
+  margin: 0.75rem 0;
+}
+.ielts-helper-root summary {
+  cursor: pointer;
+  color: var(--text-muted);
+}
+.ielts-helper-root .ih-feedback {
+  padding: 0.65rem 0.85rem;
+  background: var(--background-secondary);
+  border-inline-start: 2px solid var(--interactive-accent);
+  overflow-wrap: anywhere;
+}
+.ielts-helper-root code {
+  overflow-wrap: anywhere;
+}
+.ielts-helper-root.ih-status button {
+  min-height: 0;
+  height: 20px;
+  padding: 0 5px;
+  font-size: inherit;
+  line-height: 1;
+  vertical-align: middle;
+}
+.ielts-helper-root [hidden] {
+  display: none;
+}
+.ielts-helper-root .ih-path-picker {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 8px;
+  margin: 0.75rem 0;
+}
+.ielts-helper-root .ih-path-picker .ih-field {
+  margin: 0;
+}
+.ielts-helper-root .ih-feedback:empty {
+  display: none;
+}
+@container (max-width: 42rem) {
+  .ielts-helper-root .ih-modes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ielts-helper-root .ih-grid {
+    grid-template-columns: 1fr;
+  }
+}
