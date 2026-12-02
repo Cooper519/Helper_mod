@@ -1,7 +1,7 @@
 {
   "id": "ielts-helper",
   "name": "IELTS Helper",
-  "version": "3.0.0",
+  "version": "3.0.6",
   "minAppVersion": "1.5.0",
   "description": "打开机考终端，管理本机组件与学习进度。",
   "author": "IELTS Helper",
