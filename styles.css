@@ -216,6 +216,33 @@
 .ielts-helper-root button:disabled {
   opacity: 0.55;
 }
+.ielts-helper-root button[aria-busy='true'] {
+  opacity: 1;
+  cursor: progress;
+}
+.ielts-helper-root button[aria-busy='true']::before {
+  content: '';
+  width: .8em;
+  height: .8em;
+  flex: none;
+  box-sizing: border-box;
+  border: 2px solid currentColor;
+  border-inline-end-color: transparent;
+  border-radius: 50%;
+  animation: ih-operation-spin .85s linear infinite;
+}
+.ielts-helper-root button[aria-busy='true'] svg { display: none; }
+.ielts-helper-root .ih-operation {
+  margin: .25rem 0 .5rem;
+  font-size: .9rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  color: var(--text-normal);
+}
+@keyframes ih-operation-spin { to { transform: rotate(1turn); } }
+@media (prefers-reduced-motion: reduce) {
+  .ielts-helper-root button[aria-busy='true']::before { animation: none; }
+}
 .ielts-helper-root details {
   margin: 0.75rem 0;
 }
@@ -256,7 +283,40 @@
 .ielts-helper-root .ih-feedback:empty {
   display: none;
 }
+.ielts-helper-root .ih-update-overview {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 2px 1rem;
+  align-items: center;
+  background: var(--ih-soft);
+}
+.ielts-helper-root .ih-update-overview .ih-muted { margin: 0; }
+.ielts-helper-root .ih-update-overview .ih-actions { grid-column: 2; grid-row: 1 / 3; margin: 0; }
+.ielts-helper-root .ih-update-badge {
+  align-self: start;
+  padding: 2px 8px;
+  border-radius: 9px;
+  background: var(--background-secondary);
+  color: var(--text-muted);
+  font-size: .8rem;
+}
+.ielts-helper-root .ih-update-badge[data-state='可更新'],
+.ielts-helper-root .ih-update-badge[data-state='待重载'] { color: var(--ih-blue); background: var(--ih-soft); }
+.ielts-helper-root .ih-progress:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px 12px;
+  padding: 8px 0;
+  font-variant-numeric: tabular-nums;
+}
+.ielts-helper-root .ih-progress progress { flex: 1 1 6rem; min-width: 3rem; max-width: 14rem; height: .55rem; accent-color: var(--ih-blue); }
+.ielts-helper-root .ih-metrics { color: var(--text-muted); font-size: .85em; }
+.ielts-helper-root .ih-progress.ih-compact { display: inline-flex; padding: 0; gap: .4em; }
+.ielts-helper-root .ih-compact progress { width: 4rem; flex: none; }
 @container (max-width: 42rem) {
+  .ielts-helper-root .ih-update-overview { grid-template-columns: 1fr; }
+  .ielts-helper-root .ih-update-overview .ih-actions { grid-area: auto; margin-top: 8px; }
   .ielts-helper-root .ih-modes {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
